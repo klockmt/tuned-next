@@ -1,5 +1,5 @@
 pkgbase = tuned-next
-	pkgdesc = Advanced power management profiles with TuneD, PPD replacement, and ZRAM optimization
+	pkgdesc = Four TuneD power profiles for laptops, wired to the desktop power slider
 	pkgver = 1.1.2
 	pkgrel = 1
 	url = https://github.com/klockmt/tuned-next
@@ -7,7 +7,6 @@ pkgbase = tuned-next
 	license = GPL-3.0-or-later
 	depends = tuned
 	depends = tuned-ppd
-	depends = zram-generator
 	depends = python
 
 pkgname = tuned-next

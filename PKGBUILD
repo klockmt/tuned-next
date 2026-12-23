@@ -3,11 +3,11 @@
 pkgname=tuned-next
 pkgver=1.1.2
 pkgrel=1
-pkgdesc="Advanced power management profiles with TuneD, PPD replacement, and ZRAM optimization"
+pkgdesc="Four TuneD power profiles for laptops, wired to the desktop power slider"
 arch=('any')
 url="https://github.com/klockmt/tuned-next"
 license=('GPL-3.0-or-later')
-depends=('tuned' 'tuned-ppd' 'zram-generator' 'python')
+depends=('tuned' 'tuned-ppd' 'python')
 # No source array: the package is built from the clone that holds this file, so
 # `makepkg -si` needs no published release. An AUR package would need one.
 
@@ -19,7 +19,5 @@ package() {
     done
 
     install -Dm644 "config/ppd.conf" "${pkgdir}/usr/share/tuned-next/ppd.conf"
-
-    install -Dm644 "config/tuned-next.conf" "${pkgdir}/etc/systemd/zram-generator.conf.d/tuned-next.conf"
     install -Dm755 "scripts/tuned-next-setup.py" "${pkgdir}/usr/bin/tuned-next-setup"
 }

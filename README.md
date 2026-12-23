@@ -7,7 +7,6 @@ TuneD-Next is an advanced power management suite for modern Linux laptops. It se
 ## 🌟 Key Features
 
 * **Modern Hardware Optimization:** Built to take advantage of relatively recent hardware technologies (like modern CPU p-states, dynamic boosting, and PCIe ASPM) to deliver maximum battery life or extreme performance without the bloat of legacy hardware settings.
-* **Aggressive ZRAM Utilization:** In a world of RAM scarcity, TuneD-Next heavily abuses the capabilities of `zram-generator`. It automatically configures a highly efficient ZRAM block using the `zstd` algorithm, drastically improving system responsiveness during heavy multitasking and saving your SSD's lifespan.
 * **Native GUI Integration:** Transition automatically between extreme performance on AC and smart power-saving on battery, all controlled seamlessly via your DE's standard power slider.
 
 ## ⚡ Included Profiles

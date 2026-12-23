@@ -15,3 +15,9 @@ Next version: 2.0.0.
 
 - The package is built from the clone that holds the PKGBUILD, so `makepkg -si`
   works without a published release. It used to download a GitLab tag.
+
+### Removed
+
+- The zram configuration and the `zram-generator` dependency. Size zram in
+  `/etc/systemd/zram-generator.conf`; without it, a machine that relied on this
+  package has no zram after the next boot.

@@ -24,7 +24,6 @@ def rollback() -> None:
     run_command(["systemctl", "enable", "--now", "power-profiles-daemon.service"], "Re-enabling PPD")
     run_command(["systemctl", "disable", "--now", "tuned.service"], "Disabling TuneD")
     run_command(["systemctl", "disable", "--now", "tuned-ppd.service"], "Disabling TuneD-PPD")
-    run_command(["systemctl", "stop", "systemd-zram-setup@zram0.service"], "Stopping ZRAM")
 
 
 def main() -> None:
@@ -47,9 +46,6 @@ def main() -> None:
         run_command(["systemctl", "enable", "--now", "tuned-ppd.service"], "Enabling TuneD-PPD (GUI Integration)", exit_on_fail=False)
     else:
         print("    [WARN] tuned-ppd.service not found. Skipping GUI integration.")
-
-    run_command(["systemctl", "daemon-reload"], "Reloading systemd daemons")
-    run_command(["systemctl", "restart", "systemd-zram-setup@zram0.service"], "Initializing ZRAM")
 
     print("\n[+] Setup complete! Power management is now handled by TuneD.")
 

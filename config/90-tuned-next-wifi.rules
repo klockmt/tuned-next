@@ -1,0 +1,3 @@
+# Recompute Wi-Fi power save when the charger changes or an interface appears.
+ACTION=="change", SUBSYSTEM=="power_supply", ENV{POWER_SUPPLY_TYPE}!="Battery", RUN+="/usr/lib/tuned/profiles/tuned-next/wifi-powersave"
+ACTION=="add", SUBSYSTEM=="net", ENV{DEVTYPE}=="wlan", RUN+="/usr/lib/tuned/profiles/tuned-next/wifi-powersave"

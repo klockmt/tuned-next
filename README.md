@@ -1,49 +1,102 @@
-# TuneD-Next 🚀
+# tuned-next
 
-TuneD-Next is an advanced power management suite for modern Linux laptops. It seamlessly replaces the default `power-profiles-daemon` with the robust `tuned` and `tuned-ppd`, integrating directly with your desktop environment's (GNOME/KDE) quick settings.
+Four [TuneD](https://tuned-project.org/) power profiles for Linux laptops, packaged for Arch
+Linux and wired to the power slider of GNOME and KDE through `tuned-ppd`. TuneD is the only
+place that decides the power mode.
 
-*Note: This package was born as a Software Engineering university extension project. It is actively maintained, and I am eager to bring more updates, improvements, and refinements over time based on real-world usage and community feedback!*
+This package started as a university extension project in Software Engineering.
 
-## 🌟 Key Features
+## Profiles
 
-* **Modern Hardware Optimization:** Built to take advantage of relatively recent hardware technologies (like modern CPU p-states, dynamic boosting, and PCIe ASPM) to deliver maximum battery life or extreme performance without the bloat of legacy hardware settings.
-* **Aggressive ZRAM Utilization:** In a world of RAM scarcity, TuneD-Next heavily abuses the capabilities of `zram-generator`. It automatically configures a highly efficient ZRAM block using the `zstd` algorithm, drastically improving system responsiveness during heavy multitasking and saving your SSD's lifespan.
-* **Native GUI Integration:** Transition automatically between extreme performance on AC and smart power-saving on battery, all controlled seamlessly via your DE's standard power slider.
+| Profile | Slider | fish command | For |
+|---|---|---|---|
+| `Ultra-Saver` | Power Saver | `ultra-saver` | The most economical mode, on battery or charger |
+| `Balanced` | Balanced | `balanced` | Everyday use. Plugging or unplugging the charger does not change it |
+| `Gaming-mode` | Performance | `gaming` | Low latency, with power to spare |
+| `Kernel-comp` | none | `kernel-comp` | Maximum throughput for compiling kernels |
 
-## ⚡ Included Profiles
+What each one sets:
 
-### Battery Profiles (Automatic upon unplugging)
-* **Ultra-Saver:** Absolute survival mode. Locks down CPU clocks, aggressively suspends PCIe/USB buses, and prioritizes battery life above all else.
-* **Bat-Balanced:** The sweet spot for daily use. Fluid for web browsing and coding, with moderate power-saving measures that won't drop your Wi-Fi or cause audio stutters.
-* **Bat-Performance:** High throughput for productivity on the go (compiling, running VMs), while strictly limiting GPU power to save battery since gaming isn't the focus here.
+| | `Ultra-Saver` | `Balanced` | `Gaming-mode` | `Kernel-comp` |
+|---|---|---|---|---|
+| ACPI `platform_profile` | low-power | balanced | performance | performance |
+| CPU energy preference | power | balance_performance | performance | performance |
+| CPU governor | schedutil or powersave | schedutil or powersave | performance | performance |
+| CPU boost | off | on | on | on |
+| PCIe link power saving | powersave | as the system has it | off | off |
+| SATA link power saving | on | on | off | off |
+| NMI watchdog | off | off | as the system has it | as the system has it |
+| Memory | dirty data flushed every 15 s | | no proactive compaction, many memory maps | early writeback |
+| Wi-Fi power save | on battery only | off | off | off |
 
-### AC / Mains Profiles (Automatic upon plugging in)
-* **Ac-Performance:** Maximum desktop fluidity. Zero power saving, keeping the CPU and buses ready for instant I/O response.
-* **Gaming-Mode:** Extreme performance focused on reducing input lag and frame-times. Locks CPU C-states to prevent micro-stutters and optimizes memory mapping for Proton/Wine gaming.
-* **Kernel-Comp:** Throughput beast. Configures the kernel to use RAM as a massive I/O cache, dramatically speeding up heavy software compilation (`make -j`) while protecting the SSD from thousands of tiny writes.
+A setting that the hardware lacks is skipped, and names the firmware does not offer fall back
+to the closest one.
 
-## 🛠️ Installation
+`Kernel-comp` starts writing object files at 3 % of available memory (kernel default 10 %), so
+they become clean cache that the linker can reclaim at once, and caps unwritten data at 10 %
+(default 20 %), so the final link does not wait for a huge flush.
 
-Once published to the AUR, you can install it using your favorite AUR helper:
+`Kernel-comp` has no slider position. While it is active, the slider shows no known mode;
+moving the slider leaves it. It lasts until the next boot, when `tuned-ppd` applies the last
+slider position. A script that saves and restores the mode must read
+`/etc/tuned/active_profile` and call `tuned-adm profile`, because `tuned-ppd` reports `unknown`
+for `Kernel-comp` and refuses it back.
+
+### Wi-Fi power save
+
+Always off, except in `Ultra-Saver` on battery. One script,
+`/usr/lib/tuned/profiles/tuned-next/wifi-powersave`, works out the state from the active
+profile and the charger. It runs after a profile switch, a charger change, a resume, a new
+wireless interface and a NetworkManager connection. With iwd, a reconnect needs nothing: the
+kernel keeps the setting for as long as the interface exists.
+
+## Install
+
+The package is not on the AUR. Build it from a clone; no published release is needed:
 
 ```bash
-yay -S tuned-next
-```
-
-**Post-Installation Setup:**
-After the package manager finishes, you must run the included setup script to safely mask the old daemon and enable the new ones:
-
-```bash
+git clone https://github.com/klockmt/tuned-next.git
+cd tuned-next
+makepkg -si
 sudo tuned-next-setup
 ```
 
-## 🤝 Contributing
-Since this started as an academic project with long-term goals, contributions, issues, and pull requests are highly welcome. Let's make Linux power management better!
+`pacman` asks to replace `power-profiles-daemon` if it is installed: `tuned-ppd` takes its place.
 
-## Manual install
+`tuned-next-setup` puts the slider mapping in `/etc/tuned/ppd.conf`, keeps the original next to
+it as `ppd.conf.before-tuned-next`, and starts `tuned` and `tuned-ppd`. It is safe to run again.
+`DRY_RUN=1 tuned-next-setup` prints the steps and changes nothing.
+
+To change a profile, copy its directory from `/usr/lib/tuned/profiles` to `/etc/tuned/profiles`
+and edit the copy.
+
+The package does not configure zram or swap.
+
+### Upgrade from 1.x
+
+Run `sudo tuned-next-setup` after the upgrade. It moves a machine that uses `Bat-Balanced`,
+`Bat-Performance` or `Ac-Performance` to `Balanced`. Version 1 also configured zram; if you
+relied on it, create your own `/etc/systemd/zram-generator.conf`.
+
+### Uninstall
+
+Restore the slider mapping first, or `tuned-ppd` will not start without the profiles:
 
 ```bash
-git clone https://gitlab.com/KlockMt/tuned-next.git
-cd tuned-next
-makepkg -si
+sudo tuned-next-setup --rollback
+sudo pacman -R tuned-next
 ```
+
+## Related
+
+[ryzen-klock](https://github.com/klockmt/ryzen-77735hs-klock) is optional and only for the
+Ryzen 7 7735HS: it follows the active TuneD profile and sets the CPU power limits.
+
+## Development
+
+`./check.sh` runs every test, without root and without touching the running system. It needs
+`tuned`, `tuned-ppd` and `base-devel`; `fish` and `shellcheck` are used when installed.
+
+## License
+
+GPL-3.0-or-later

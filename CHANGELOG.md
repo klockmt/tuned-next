@@ -12,6 +12,8 @@ Next version: 2.0.0.
 - Wi-Fi power save is off in every profile, except in `Ultra-Saver` on battery.
   It is recomputed after a profile switch, a charger change, a resume, a new
   interface and a NetworkManager connection.
+- `tuned-next-setup --rollback` restores the previous `tuned-ppd` configuration,
+  and `DRY_RUN=1` prints the steps without changing anything.
 - `check.sh` runs every test with one command.
 
 ### Changed
@@ -28,8 +30,19 @@ Next version: 2.0.0.
 - `Ultra-Saver` and `Balanced` leave the dirty page limits to the system.
 - Profiles are installed in `/usr/lib/tuned/profiles`. A copy in
   `/etc/tuned/profiles` overrides them and survives updates.
+- `tuned-next-setup` keeps the original `/etc/tuned/ppd.conf` once, moves a
+  machine with a removed profile active to `Balanced`, keeps the current profile
+  otherwise, and can run again safely. It stops touching `power-profiles-daemon`,
+  which cannot be installed next to `tuned-ppd`.
 - The package is built from the clone that holds the PKGBUILD, so `makepkg -si`
   works without a published release. It used to download a GitLab tag.
+
+### Fixed
+
+- `tuned-next-setup` restarts `tuned-ppd` after changing its configuration; the
+  new slider mapping used to wait for the next boot.
+- A failed setup no longer disables TuneD, which left the machine without any
+  power management.
 
 ### Removed
 

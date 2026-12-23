@@ -15,7 +15,7 @@ package() {
     cd "${startdir}"
 
     for profile in Ultra-Saver Balanced Gaming-mode Kernel-comp; do
-        install -Dm644 "profiles/${profile}/tuned.conf" "${pkgdir}/etc/tuned/profiles/${profile}/tuned.conf"
+        install -Dm644 "profiles/${profile}/tuned.conf" "${pkgdir}/usr/lib/tuned/profiles/${profile}/tuned.conf"
     done
 
     install -Dm644 "config/ppd.conf" "${pkgdir}/usr/share/tuned-next/ppd.conf"

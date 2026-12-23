@@ -23,6 +23,8 @@ Next version: 2.0.0.
 - CPU governors are fallback lists: `schedutil` does not exist under
   `amd-pstate-epp`.
 - `Ultra-Saver` and `Balanced` leave the dirty page limits to the system.
+- Profiles are installed in `/usr/lib/tuned/profiles`. A copy in
+  `/etc/tuned/profiles` overrides them and survives updates.
 - The package is built from the clone that holds the PKGBUILD, so `makepkg -si`
   works without a published release. It used to download a GitLab tag.
 

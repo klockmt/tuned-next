@@ -7,6 +7,15 @@ import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+PROFILE_DIR = "usr/lib/tuned/profiles"
+EXPECTED_FILES = {
+    "usr/bin/tuned-next-setup",
+    "usr/share/tuned-next/ppd.conf",
+    f"{PROFILE_DIR}/Ultra-Saver/tuned.conf",
+    f"{PROFILE_DIR}/Balanced/tuned.conf",
+    f"{PROFILE_DIR}/Gaming-mode/tuned.conf",
+    f"{PROFILE_DIR}/Kernel-comp/tuned.conf",
+}
 
 
 @unittest.skipUnless(shutil.which("makepkg"), "makepkg is not installed")
@@ -16,7 +25,9 @@ class PackageTest(unittest.TestCase):
         self.assertEqual((REPO / ".SRCINFO").read_text(), generated.stdout)
 
     def test_builds_from_the_clone(self) -> None:
-        self.assertIn("usr/bin/tuned-next-setup", self.build_and_list())
+        files = self.build_and_list()
+        self.assertLessEqual(EXPECTED_FILES, files)
+        self.assertFalse([name for name in files if name.startswith("etc/")], "/etc belongs to the user")
 
     def build_and_list(self) -> set[str]:
         with tempfile.TemporaryDirectory() as tmp:

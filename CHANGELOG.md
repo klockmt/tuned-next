@@ -13,11 +13,28 @@ Next version: 2.0.0.
 
 ### Changed
 
+- Four profiles instead of six. `Balanced` is the one everyday mode and does not
+  change with the charger; `Ultra-Saver`, `Gaming-mode` and `Kernel-comp` keep
+  their names.
+- Every profile sets the ACPI `platform_profile`, with fallback names.
+- The power slider maps to `Ultra-Saver`, `Balanced` and `Gaming-mode`, the same
+  on battery, and starts at `Balanced`. `tuned-ppd` no longer follows changes
+  that the firmware makes to `platform_profile`.
+- CPU governors are fallback lists: `schedutil` does not exist under
+  `amd-pstate-epp`.
+- `Ultra-Saver` and `Balanced` leave the dirty page limits to the system.
 - The package is built from the clone that holds the PKGBUILD, so `makepkg -si`
   works without a published release. It used to download a GitLab tag.
 
 ### Removed
 
+- The profiles `Bat-Balanced`, `Bat-Performance` and `Ac-Performance`.
+- Options that did nothing: `wifi_power_save` (unknown to TuneD), the NVMe
+  latency default (only read when a drive is probed), server-side TCP Fast Open
+  and a writeback interval equal to the kernel default.
+- `force_latency` in `Gaming-mode`: it kept cores out of deep idle and burned
+  power that an integrated GPU shares with the CPU.
+- `vm.swappiness`: low values work against zram.
 - The zram configuration and the `zram-generator` dependency. Size zram in
   `/etc/systemd/zram-generator.conf`; without it, a machine that relied on this
   package has no zram after the next boot.

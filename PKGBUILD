@@ -14,7 +14,7 @@ depends=('tuned' 'tuned-ppd' 'python')
 package() {
     cd "${startdir}"
 
-    for profile in Ultra-Saver Bat-Balanced Bat-Performance Ac-Performance Gaming-mode Kernel-comp; do
+    for profile in Ultra-Saver Balanced Gaming-mode Kernel-comp; do
         install -Dm644 "profiles/${profile}/tuned.conf" "${pkgdir}/etc/tuned/profiles/${profile}/tuned.conf"
     done
 

@@ -26,7 +26,14 @@ class FishTest(unittest.TestCase):
     def test_each_command_switches_the_profile(self) -> None:
         for command, profile in COMMANDS.items():
             with self.subTest(command=command):
-                self.assertEqual(f"sudo tuned-adm profile {profile}\n", self.run_with_fake_sudo(command))
+                self.assertEqual(f"tuned-adm profile {profile}\n", self.run_with_fakes(command, 0))
+
+    @unittest.skipUnless(shutil.which("fish"), "fish is not installed")
+    def test_asks_for_root_when_the_session_may_not_switch(self) -> None:
+        for command, profile in COMMANDS.items():
+            with self.subTest(command=command):
+                call = f"tuned-adm profile {profile}\n"
+                self.assertEqual(f"{call}sudo {call}", self.run_with_fakes(command, 1))
 
     @unittest.skipUnless(shutil.which("fish"), "fish is not installed")
     def test_no_command_shadows_a_fish_builtin_or_function(self) -> None:
@@ -34,8 +41,9 @@ class FishTest(unittest.TestCase):
             with self.subTest(command=command):
                 self.assertNotEqual(0, self.fish(f"type --query {command}").returncode)
 
-    def run_with_fake_sudo(self, command: str) -> str:
-        return self.fish(f"function sudo; echo sudo $argv; end; source '{FISH_FILE}'; {command}").stdout
+    def run_with_fakes(self, command: str, tuned_adm_exit: int) -> str:
+        fakes = f"function sudo; echo sudo $argv; end; function tuned-adm; echo tuned-adm $argv; return {tuned_adm_exit}; end"
+        return self.fish(f"{fakes}; source '{FISH_FILE}'; {command}").stdout
 
     def fish(self, code: str) -> subprocess.CompletedProcess[str]:
         return subprocess.run(["fish", "--no-config", "-c", code], capture_output=True, text=True)

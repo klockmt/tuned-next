@@ -63,7 +63,10 @@ class SliderTest(unittest.TestCase):
     def test_nothing_but_the_user_moves_the_slider(self) -> None:
         self.assertEqual("balanced", self.config.default_profile)
         self.assertFalse(self.config.battery_detection)
-        self.assertFalse(self.config.sysfs_acpi_monitor)
+
+    def test_the_power_key_of_the_laptop_moves_the_slider(self) -> None:
+        # Otherwise the firmware changes the watts while TuneD still reports the old profile.
+        self.assertTrue(self.config.sysfs_acpi_monitor)
 
     def test_slider_still_works_after_kernel_comp(self) -> None:
         self.switch_with_tuned_adm("Kernel-comp")

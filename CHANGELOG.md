@@ -24,8 +24,8 @@ Next version: 2.0.0.
   their names.
 - Every profile sets the ACPI `platform_profile`, with fallback names.
 - The power slider maps to `Ultra-Saver`, `Balanced` and `Gaming-mode`, the same
-  on battery, and starts at `Balanced`. `tuned-ppd` no longer follows changes
-  that the firmware makes to `platform_profile`.
+  on battery, and starts at `Balanced`. The laptop's power key (Fn+Q on Lenovo)
+  moves it too.
 - CPU governors are fallback lists: `schedutil` does not exist under
   `amd-pstate-epp`.
 - `Ultra-Saver` and `Balanced` leave the dirty page limits to the system.

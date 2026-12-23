@@ -8,5 +8,6 @@ pkgbase = tuned-next
 	depends = tuned
 	depends = tuned-ppd
 	depends = python
+	depends = iw
 
 pkgname = tuned-next

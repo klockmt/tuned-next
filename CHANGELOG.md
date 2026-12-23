@@ -9,6 +9,9 @@ Next version: 2.0.0.
 
 ### Added
 
+- Wi-Fi power save is off in every profile, except in `Ultra-Saver` on battery.
+  It is recomputed after a profile switch, a charger change, a resume, a new
+  interface and a NetworkManager connection.
 - `check.sh` runs every test with one command.
 
 ### Changed

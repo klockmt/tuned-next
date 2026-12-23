@@ -15,6 +15,10 @@ EXPECTED_FILES = {
     f"{PROFILE_DIR}/Balanced/tuned.conf",
     f"{PROFILE_DIR}/Gaming-mode/tuned.conf",
     f"{PROFILE_DIR}/Kernel-comp/tuned.conf",
+    f"{PROFILE_DIR}/tuned-next/wifi-powersave",
+    "usr/lib/udev/rules.d/90-tuned-next-wifi.rules",
+    "usr/lib/systemd/system-sleep/tuned-next-wifi",
+    "usr/lib/NetworkManager/dispatcher.d/90-tuned-next-wifi",
 }
 
 

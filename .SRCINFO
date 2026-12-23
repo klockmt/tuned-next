@@ -1,15 +1,13 @@
 pkgbase = tuned-next
 	pkgdesc = Advanced power management profiles with TuneD, PPD replacement, and ZRAM optimization
-	pkgver = 1.0.4.1
+	pkgver = 1.1.2
 	pkgrel = 1
-	url = https://gitlab.com/klock.mt/tuned-next
+	url = https://github.com/klockmt/tuned-next
 	arch = any
 	license = GPL-3.0-or-later
 	depends = tuned
 	depends = tuned-ppd
 	depends = zram-generator
 	depends = python
-	source = tuned-next-1.0.4.1.tar.gz::https://gitlab.com/klock.mt/tuned-next/-/archive/v1.0.4.1/tuned-next-v1.0.4.1.tar.gz
-	sha256sums = beecc31290556cf323a1864d2c08428ca069eec7253538dcb0cccc46e7b86d36
 
 pkgname = tuned-next

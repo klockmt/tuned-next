@@ -1,8 +1,9 @@
 pkgbase = tuned-next
 	pkgdesc = Four TuneD power profiles for laptops, wired to the desktop power slider
-	pkgver = 1.1.2
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/klockmt/tuned-next
+	install = tuned-next.install
 	arch = any
 	license = GPL-3.0-or-later
 	depends = tuned

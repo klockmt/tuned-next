@@ -1,13 +1,14 @@
 # Maintainer: @klock.mt
 
 pkgname=tuned-next
-pkgver=1.1.2
+pkgver=2.0.0
 pkgrel=1
 pkgdesc="Four TuneD power profiles for laptops, wired to the desktop power slider"
 arch=('any')
 url="https://github.com/klockmt/tuned-next"
 license=('GPL-3.0-or-later')
 depends=('tuned' 'tuned-ppd' 'python' 'iw')
+install=tuned-next.install
 # No source array: the package is built from the clone that holds this file, so
 # `makepkg -si` needs no published release. An AUR package would need one.
 

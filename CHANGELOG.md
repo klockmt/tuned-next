@@ -12,6 +12,7 @@ Next version: 2.0.0.
 - Wi-Fi power save is off in every profile, except in `Ultra-Saver` on battery.
   It is recomputed after a profile switch, a charger change, a resume, a new
   interface and a NetworkManager connection.
+- Fish commands `ultra-saver`, `balanced`, `gaming` and `kernel-comp`.
 - `tuned-next-setup --rollback` restores the previous `tuned-ppd` configuration,
   and `DRY_RUN=1` prints the steps without changing anything.
 - `check.sh` runs every test with one command.

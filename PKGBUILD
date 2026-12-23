@@ -28,5 +28,6 @@ package() {
     ln -s "${wifi}" "${pkgdir}/usr/lib/NetworkManager/dispatcher.d/90-tuned-next-wifi"
 
     install -Dm644 "config/ppd.conf" "${pkgdir}/usr/share/tuned-next/ppd.conf"
+    install -Dm644 "config/tuned-next.fish" "${pkgdir}/usr/share/fish/vendor_conf.d/tuned-next.fish"
     install -Dm755 "scripts/tuned-next-setup.py" "${pkgdir}/usr/bin/tuned-next-setup"
 }

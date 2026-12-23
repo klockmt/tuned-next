@@ -11,6 +11,7 @@ PROFILE_DIR = "usr/lib/tuned/profiles"
 EXPECTED_FILES = {
     "usr/bin/tuned-next-setup",
     "usr/share/tuned-next/ppd.conf",
+    "usr/share/fish/vendor_conf.d/tuned-next.fish",
     f"{PROFILE_DIR}/Ultra-Saver/tuned.conf",
     f"{PROFILE_DIR}/Balanced/tuned.conf",
     f"{PROFILE_DIR}/Gaming-mode/tuned.conf",

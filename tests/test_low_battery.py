@@ -8,6 +8,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 SCRIPT = REPO / "scripts" / "low-battery.sh"
 SERVICE = REPO / "config" / "tuned-next-low-battery.service"
+RULES = REPO / "config" / "90-tuned-next-low-battery.rules"
 TIMER = REPO / "config" / "tuned-next-low-battery.timer"
 
 
@@ -121,6 +122,16 @@ class LowBatteryTest(unittest.TestCase):
         self.assertEqual("Ultra-Saver", self.laptop.tick())
         self.laptop.plug(True)
         self.assertEqual("Balanced", self.laptop.tick())
+
+    @unittest.skipUnless(shutil.which("udevadm"), "udevadm is not installed")
+    def test_charger_starts_the_check_at_once(self) -> None:
+        # With the timer alone, the profile came back up to a minute after plugging in.
+        result = subprocess.run(["udevadm", "verify", RULES], capture_output=True, text=True)
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+        self.assertIn(f'RUN+="/usr/bin/systemctl --no-block start {SERVICE.name}"', RULES.read_text())
+
+    def test_disabling_the_timer_also_stops_the_charger_rule(self) -> None:
+        self.assertIn(f"ConditionPathExists=/etc/systemd/system/timers.target.wants/{TIMER.name}\n", SERVICE.read_text())
 
     @unittest.skipUnless(shutil.which("systemd-analyze"), "systemd-analyze is not installed")
     def test_units_are_valid(self) -> None:

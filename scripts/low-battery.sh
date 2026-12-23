@@ -1,8 +1,8 @@
 #!/bin/sh
 # Below 15 % on battery, switch to Ultra-Saver; on the charger, bring back the profile from before.
 #
-# It switches once per discharge: a profile chosen after that stays. A timer runs it every minute,
-# because not every firmware sends an event when the charge changes.
+# It switches once per discharge: a profile chosen after that stays. udev runs it when the charger
+# changes, and a timer every minute, because not every firmware sends an event when the charge changes.
 root=${TUNED_NEXT_ROOT:-} # set by the tests only
 limit=15
 saver=Ultra-Saver

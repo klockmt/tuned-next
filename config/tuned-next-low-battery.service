@@ -1,6 +1,8 @@
 [Unit]
 Description=Switch to Ultra-Saver when the battery is low
 After=tuned.service
+# The timer is the on/off switch, also for the udev rule that starts this on a charger change.
+ConditionPathExists=/etc/systemd/system/timers.target.wants/tuned-next-low-battery.timer
 
 [Service]
 Type=oneshot

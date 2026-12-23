@@ -1,0 +1,3 @@
+# Look at the battery as soon as the charger changes; the timer covers the slow discharge.
+# --no-block: udev must not wait for the profile switch.
+ACTION=="change", SUBSYSTEM=="power_supply", ENV{POWER_SUPPLY_TYPE}!="Battery", RUN+="/usr/bin/systemctl --no-block start tuned-next-low-battery.service"

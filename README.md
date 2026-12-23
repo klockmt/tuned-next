@@ -54,8 +54,8 @@ kernel keeps the setting for as long as the interface exists.
 
 Below 15 % on battery, the machine switches to `Ultra-Saver`. The charger brings back the
 profile from before, also after a reboot. It switches once per discharge, so you can still
-choose another profile. The check runs every minute; to turn it off:
-`sudo systemctl disable --now tuned-next-low-battery.timer`.
+choose another profile. The check runs every minute and when the charger changes; to stop the
+switch: `sudo systemctl disable --now tuned-next-low-battery.timer`.
 
 ## Install
 

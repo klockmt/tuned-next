@@ -30,6 +30,7 @@ package() {
 
     install -Dm755 "scripts/low-battery.sh" "${pkgdir}/usr/lib/tuned-next/low-battery"
     install -Dm644 -t "${pkgdir}/usr/lib/systemd/system" config/tuned-next-low-battery.service config/tuned-next-low-battery.timer
+    install -Dm644 config/90-tuned-next-low-battery.rules "${pkgdir}/usr/lib/udev/rules.d/90-tuned-next-low-battery.rules"
 
     install -Dm644 "config/ppd.conf" "${pkgdir}/usr/share/tuned-next/ppd.conf"
     install -Dm644 "config/tuned-next.fish" "${pkgdir}/usr/share/fish/vendor_conf.d/tuned-next.fish"

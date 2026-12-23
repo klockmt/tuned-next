@@ -1,0 +1,10 @@
+[Unit]
+Description=Switch to Ultra-Saver when the battery is low
+After=tuned.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/tuned-next/low-battery
+StateDirectory=tuned-next
+# It runs every minute: keep "Starting" and "Finished" out of the journal.
+LogLevelMax=notice

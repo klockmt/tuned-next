@@ -93,7 +93,8 @@ class SetupTest(unittest.TestCase):
         second = FakeRunner(self.root)
         self.assertEqual(0, self.install(second))
         self.assertEqual(STOCK_CONF, self.read(script.BACKUP))
-        self.assertEqual(["systemctl enable --now tuned.service", "systemctl enable --now tuned-ppd.service"],
+        self.assertEqual(["systemctl enable --now tuned.service", "systemctl enable --now tuned-ppd.service",
+                          "systemctl enable --now tuned-next-low-battery.timer"],
                          second.commands)
 
     def test_backup_is_made_only_once(self) -> None:
@@ -129,6 +130,7 @@ class SetupTest(unittest.TestCase):
         self.assertEqual(STOCK_CONF, self.read(script.PPD_CONF))
         self.assertFalse((self.root / script.BACKUP).exists())
         self.assertIn("systemctl restart tuned-ppd.service", runner.commands)
+        self.assertIn("systemctl disable --now tuned-next-low-battery.timer", runner.commands)
 
     def test_failed_step_rolls_back(self) -> None:
         self.assertEqual(1, self.install(FakeRunner(self.root, failing="enable --now tuned.service")))

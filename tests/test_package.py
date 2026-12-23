@@ -20,6 +20,10 @@ EXPECTED_FILES = {
     "usr/lib/udev/rules.d/90-tuned-next-wifi.rules",
     "usr/lib/systemd/system-sleep/tuned-next-wifi",
     "usr/lib/NetworkManager/dispatcher.d/90-tuned-next-wifi",
+    "usr/lib/tuned-next/low-battery",
+    "usr/lib/udev/rules.d/90-tuned-next-low-battery.rules",
+    "usr/lib/systemd/system/tuned-next-low-battery.service",
+    "usr/lib/systemd/system/tuned-next-low-battery.timer",
 }
 
 

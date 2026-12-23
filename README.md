@@ -50,6 +50,13 @@ profile and the charger. It runs after a profile switch, a charger change, a res
 wireless interface and a NetworkManager connection. With iwd, a reconnect needs nothing: the
 kernel keeps the setting for as long as the interface exists.
 
+### Low battery
+
+Below 15 % on battery, the machine switches to `Ultra-Saver`. The charger brings back the
+profile from before, also after a reboot. It switches once per discharge, so you can still
+choose another profile. The check runs every minute and when the charger changes; to stop the
+switch: `sudo systemctl disable --now tuned-next-low-battery.timer`.
+
 ## Install
 
 The package is not on the AUR. Build it from a clone; no published release is needed:
@@ -64,7 +71,7 @@ sudo tuned-next-setup
 `pacman` asks to replace `power-profiles-daemon` if it is installed: `tuned-ppd` takes its place.
 
 `tuned-next-setup` puts the slider mapping in `/etc/tuned/ppd.conf`, keeps the original next to
-it as `ppd.conf.before-tuned-next`, and starts `tuned` and `tuned-ppd`. It is safe to run again.
+it as `ppd.conf.before-tuned-next`, and starts `tuned`, `tuned-ppd` and the low battery check. It is safe to run again.
 `DRY_RUN=1 tuned-next-setup` prints the steps and changes nothing.
 
 To change a profile, copy its directory from `/usr/lib/tuned/profiles` to `/etc/tuned/profiles`

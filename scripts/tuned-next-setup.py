@@ -20,6 +20,7 @@ SHIPPED_CONF = "usr/share/tuned-next/ppd.conf"
 PPD_CONF = "etc/tuned/ppd.conf"
 BACKUP = "etc/tuned/ppd.conf.before-tuned-next"
 ACTIVE_PROFILE = "etc/tuned/active_profile"
+LOW_BATTERY_TIMER = "tuned-next-low-battery.timer"
 
 SLIDER_POLL_SECONDS = 0.25
 SLIDER_POLLS = 12  # tuned-ppd took about 0.3 s
@@ -54,6 +55,7 @@ class Setup:
             self.run("systemctl", "restart", "tuned-ppd.service")
             self.wait_for_slider()
         self.settle_profile(active)
+        self.run("systemctl", "enable", "--now", LOW_BATTERY_TIMER)
 
     def wait_for_slider(self) -> None:
         """systemctl returns before tuned-ppd switches; wait until it does, or keeps the profile."""
@@ -72,6 +74,7 @@ class Setup:
 
     def rollback(self) -> bool:
         """Return False when there is no backup to restore."""
+        self.run("systemctl", "disable", "--now", LOW_BATTERY_TIMER)
         # Version 1 masked it, which would keep it from starting after a reinstall.
         self.run("systemctl", "unmask", "power-profiles-daemon.service")
         backup = self.root / BACKUP

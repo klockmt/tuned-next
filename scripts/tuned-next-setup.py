@@ -10,6 +10,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 from collections.abc import Callable
 from pathlib import Path
 
@@ -19,6 +20,9 @@ SHIPPED_CONF = "usr/share/tuned-next/ppd.conf"
 PPD_CONF = "etc/tuned/ppd.conf"
 BACKUP = "etc/tuned/ppd.conf.before-tuned-next"
 ACTIVE_PROFILE = "etc/tuned/active_profile"
+
+SLIDER_POLL_SECONDS = 0.25
+SLIDER_POLLS = 12  # tuned-ppd took about 0.3 s
 
 CommandRunner = Callable[[list[str]], subprocess.CompletedProcess[str]]
 
@@ -32,9 +36,10 @@ class StepFailed(Exception):
 
 
 class Setup:
-    def __init__(self, root: Path, runner: CommandRunner, dry_run: bool) -> None:
+    def __init__(self, root: Path, runner: CommandRunner, sleep: Callable[[float], None], dry_run: bool) -> None:
         self.root = root
         self.runner = runner
+        self.sleep = sleep
         self.dry_run = dry_run
 
     def install(self) -> None:
@@ -47,7 +52,16 @@ class Setup:
         self.run("systemctl", "enable", "--now", "tuned-ppd.service")
         if conf_changed:
             self.run("systemctl", "restart", "tuned-ppd.service")
+            self.wait_for_slider()
         self.settle_profile(active)
+
+    def wait_for_slider(self) -> None:
+        """systemctl returns before tuned-ppd switches; wait until it does, or keeps the profile."""
+        before = self.active_profile()
+        for _ in range(0 if self.dry_run else SLIDER_POLLS):
+            if self.active_profile() != before:
+                return
+            self.sleep(SLIDER_POLL_SECONDS)
 
     def settle_profile(self, before: str) -> None:
         """tuned-ppd applies the last slider position when it starts; undo that."""
@@ -138,7 +152,7 @@ def main() -> int:
     if os.geteuid() != 0 and not dry_run:
         print("[!] Run this as root (sudo).", file=sys.stderr)
         return 1
-    setup = Setup(Path("/"), run_command, dry_run)
+    setup = Setup(Path("/"), run_command, time.sleep, dry_run)
     return roll_back(setup) if arguments else install_or_roll_back(setup)
 
 
